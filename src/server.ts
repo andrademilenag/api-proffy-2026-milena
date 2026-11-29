@@ -7,6 +7,7 @@ import { env } from "./utils/env.ts"
 import scalarAPIReference from "@scalar/fastify-api-reference"
 import { createUserRouter } from "./routers/create-users.ts"
 import { createSessionRouter } from "./routers/create-sessions.ts"
+import { createClassRouter } from "./routers/create-class.ts"
 
 const server = fastify({
     logger: {
@@ -25,6 +26,11 @@ server.register(fastifySwagger, {
         info: {
             title: "Proffy API",
             version: "1.0.0"
+        },
+        components: {
+            securitySchemes: {
+                bearerAuth: { type: "http", scheme: "bearer", bearerFormat: "JWT" }
+            }
         }
     },
     transform: jsonSchemaTransform
@@ -50,6 +56,7 @@ server.setSerializerCompiler(serializerCompiler)
 
 server.register(createUserRouter)
 server.register(createSessionRouter)
+server.register(createClassRouter)
 
 server.listen({ port: 3333 }).then(() => {
     console.log("HTTP server is running")
